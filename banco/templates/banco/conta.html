@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="conta-box">
+    <h2>Conta: {{ conta.numero }}</h2>
+    <p>Cliente: {{ conta.cliente.nome }}</p>
+    
+    <div class="saldo">
+        <strong>Saldo:</strong> 
+        <span class="saldo-valor">R$ {{ conta.saldo|floatformat:2 }}</span>
+    </div>
+    
+    <div class="botoes">
+        <a href="{% url 'depositar' conta.id %}" class="btn btn-success">Depositar</a>
+        <a href="{% url 'sacar' conta.id %}" class="btn btn-warning">Sacar</a>
+    </div>
+    
+    <div class="movimentos">
+        <h3>Últimos movimentos</h3>
+        {% if movimentos %}
+            <ul>
+                {% for mov in movimentos %}
+                    <li class="movimento-{{ mov.tipo }}">
+                        {{ mov.data|date:"d/m H:i" }} - 
+                        {{ mov.get_tipo_display }}: 
+                        R$ {{ mov.valor|floatformat:2 }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Nenhum movimento ainda.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
